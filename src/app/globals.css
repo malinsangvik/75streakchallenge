@@ -1,0 +1,76 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 343 60% 96%; /* #FBEEEE */
+    --foreground: 343 20% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 343 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 343 20% 15%;
+    --primary: 340 45% 72%; /* #DB93AB - Muted Rose */
+    --primary-foreground: 343 60% 98%;
+    --secondary: 340 30% 92%;
+    --secondary-foreground: 340 45% 40%;
+    --muted: 340 30% 92%;
+    --muted-foreground: 340 20% 45%;
+    --accent: 315 56% 50%; /* #C638A1 - Deep Fuchsia */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 340 30% 88%;
+    --input: 340 30% 88%;
+    --ring: 340 45% 72%;
+    --radius: 1.25rem;
+    --chart-1: 340 45% 72%;
+    --chart-2: 315 56% 50%;
+    --chart-3: 343 20% 15%;
+    --chart-4: 340 30% 92%;
+    --chart-5: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-primary/30;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+/* App-spesifikke stiler */
+.app-container {
+  @apply max-w-md mx-auto min-h-screen bg-background relative shadow-2xl overflow-hidden flex flex-col border-x border-white/20;
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm;
+}
+
+.soft-shadow {
+  box-shadow: 0 8px 30px rgba(219, 147, 171, 0.12);
+}
+
+.clean-input {
+  @apply rounded-2xl border-none bg-white px-6 py-4 shadow-sm focus:ring-2 focus:ring-primary/50 transition-all;
+}
+
+/* Den rosa stripen rundt valgte elementer */
+.selected-ring {
+  @apply ring-2 ring-primary/30 rounded-2xl transition-all;
+}
+
+.interactive-element:active {
+  @apply scale-95 transition-transform;
+}
+
+.insta-feed::-webkit-scrollbar {
+  display: none;
+}

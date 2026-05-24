@@ -1,0 +1,118 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Brukerprofil",
+      "description": "Informasjon om brukeren og deres sosiale status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "currentPlanId": { "type": "string" }
+      },
+      "required": ["uid", "displayName", "friendCode"]
+    },
+    "UserPlan": {
+      "title": "Brukerens Plan",
+      "description": "Den aktive 75-dagers planen til en bruker.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["hard", "balanced", "soft", "custom"] },
+        "goals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" }
+            }
+          }
+        },
+        "startDate": { "type": "string", "format": "date-time" },
+        "isActive": { "type": "boolean" }
+      }
+    },
+    "DailyCheckIn": {
+      "title": "Daglig Innsjekk",
+      "description": "Fremgang for en spesifikk dag.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dayNumber": { "type": "number" },
+        "date": { "type": "string" },
+        "completedGoalIds": { "type": "array", "items": { "type": "string" } },
+        "goalDetails": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "photoUrl": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "UserPost": {
+      "title": "Sosialt Innlegg",
+      "description": "Et offentlig innlegg delt med venner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "image": { "type": "string" },
+        "caption": { "type": "string" },
+        "dayNumber": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "likes": { "type": "number" }
+      }
+    },
+    "FriendRequest": {
+      "title": "Venneforespørsel",
+      "description": "En forespørsel om å bli venner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fromUid": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromPhoto": { "type": "string" },
+        "toUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "anonymous"]
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "Lagrer brukerprofiler."
+    },
+    "/plans/{planId}": {
+      "schema": "UserPlan",
+      "description": "Lagrer aktive og historiske planer."
+    },
+    "/checkins/{checkinId}": {
+      "schema": "DailyCheckIn",
+      "description": "Daglige innsjekkinger, ID er formatert som userId_dayNumber."
+    },
+    "/posts/{postId}": {
+      "schema": "UserPost",
+      "description": "Offentlige innlegg i feeden."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": "FriendRequest",
+      "description": "Lagrer venneforespørsler mellom brukere."
+    }
+  }
+}
